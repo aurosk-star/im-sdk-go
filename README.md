@@ -1,5 +1,11 @@
 # im-sdk-go
 
+[![CI](https://img.shields.io/github/actions/workflow/status/aurosk-star/im-sdk-go/ci.yml?branch=main&label=CI)](https://github.com/aurosk-star/im-sdk-go/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/aurosk-star/im-sdk-go?label=release&color=orange)](https://github.com/aurosk-star/im-sdk-go/releases)
+[![Downloads](https://img.shields.io/github/downloads/aurosk-star/im-sdk-go/total?label=downloads&color=blue)](https://github.com/aurosk-star/im-sdk-go/releases)
+[![Go Reference](https://pkg.go.dev/badge/github.com/aurosk-star/im-sdk-go.svg)](https://pkg.go.dev/github.com/aurosk-star/im-sdk-go)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 [aurosk-IM](https://github.com/aurosk-star/aurosk-im) 服务端 API（`/api/im/v1`）与集群节点目录的 Go SDK，仅依赖标准库，要求 Go 1.21+。
 
 ## 安装
@@ -106,3 +112,13 @@ nodes, err := dir.Nodes(ctx)
 ```bash
 go test ./...
 ```
+
+## 生产包与发布
+
+```bash
+git archive --format=tar.gz --prefix=im-sdk-go-1.0.0/ -o im-sdk-go-1.0.0.tar.gz HEAD
+```
+
+- Go 模块以版本标签发布（`v1.0.0`），通过 `go get github.com/aurosk-star/im-sdk-go@v1.0.0` 使用。
+- GitHub Release 附件提供源码生产包 `im-sdk-go-1.0.0.tar.gz` 与 `SHA256SUMS`；CI 在 `v*` 标签触发 Release 流程。
+- 当前版本 `1.0.0`，遵循语义化版本。
